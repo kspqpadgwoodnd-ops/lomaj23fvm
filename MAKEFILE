@@ -1,0 +1,18 @@
+CC=gcc
+CFLAGS=-Wall -O2 -pthread
+SOURCES=bot_main.c cnc_client.c attack_parser.c \
+        attacks/tcp_attack.c attacks/udp_attack.c attacks/syn_attack.c \
+        attacks/ack_attack.c attacks/home_attack.c attacks/icmp_attack.c \
+        network/raw_socket.c utils/stealth.c
+TARGET=bot
+
+$(TARGET): $(SOURCES)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCES)
+
+clean:
+	rm -f $(TARGET)
+
+install: $(TARGET)
+	sudo cp $(TARGET) /usr/local/bin/
+
+.PHONY: clean install
